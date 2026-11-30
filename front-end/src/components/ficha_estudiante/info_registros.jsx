@@ -115,34 +115,52 @@ const Info_registros = (props) => {
   const customStyles = {
     control: (provided) => ({
       ...provided,
-      position: "relative",
-      borderColor: "grey", // Cambia el color del borde
-      boxShadow: "none", // Remueve el sombreado
+      borderColor: "#e8e8e8",
+      borderRadius: "8px",
+      boxShadow: "none",
+      minHeight: "34px",
+      margin: "4px 0 8px",
+      padding: "0",
       "&:hover": {
-        borderColor: "darkred", // Cambia el color del borde al pasar el ratón
+        borderColor: "rgba(229,41,67,0.4)",
       },
-      margin: "10px", // Agregar margen alrededor del control
-      padding: "5px", // Agregar padding dentro del control
     }),
     menu: (provided) => ({
       ...provided,
-      zIndex: 2, // Asegúrate de que el menú se superponga a otros elementos
+      zIndex: 2,
+      borderRadius: "8px",
+      boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
     }),
     option: (provided, state) => ({
       ...provided,
-      backgroundColor: state.isSelected ? "lightblue" : "white",
-      color: state.isSelected ? "black" : "blue",
+      backgroundColor: state.isSelected ? "rgba(229,41,67,0.08)" : "white",
+      color: state.isSelected ? "rgba(229,41,67)" : "#333",
+      fontSize: "9pt",
       "&:hover": {
-        backgroundColor: "lightgray",
+        backgroundColor: "rgba(229,41,67,0.05)",
       },
     }),
     placeholder: (provided) => ({
       ...provided,
-      color: "gray", // Cambia el color del texto del placeholder
+      color: "#aaa",
+      fontSize: "9pt",
     }),
     singleValue: (provided) => ({
       ...provided,
-      color: "black", // Cambia el color del texto seleccionado
+      color: "#333",
+      fontSize: "9pt",
+    }),
+    dropdownIndicator: (provided) => ({
+      ...provided,
+      color: "rgba(229,41,67,0.5)",
+      padding: "0 6px",
+    }),
+    indicatorSeparator: () => ({
+      display: "none",
+    }),
+    valueContainer: (provided) => ({
+      ...provided,
+      padding: "0 10px",
     }),
   };
 

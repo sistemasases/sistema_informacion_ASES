@@ -50,18 +50,18 @@
     border-radius: 100%;
 }
 
+/* ── Cabecera RIESGOS ───────────────────────────── */
 .titulo_riesgos{
     border: none;
     border-radius: 10px 10px 0 0;
-    text-justify: center;
-    text-align: center;
+    display: flex;
+    flex-direction: column;
     color: rgba(229,41,67);
     background: #fff0f2;
-    padding: 12px 8px 8px;
+    padding: 12px 16px 4px;
     border-bottom: 2px solid rgba(229,41,67,0.15);
 }
 .titulo_riesgos_pequeño{
-    text-justify: center;
     text-align: center;
     color: rgba(229,41,67);
     background: #fff0f2;
@@ -71,267 +71,305 @@
     text-align: center;
 }
 
+/* ── Leyenda A/M/B ──────────────────────────────── */
 .tipos_riesgos{
-    background: #f8f9fa;
-    padding: 10px 5px;
+    background: #f5f5f5;
+    padding: 6px 12px;
     color: #555;
     border-left: 1px solid #f0f0f0;
     border-right: 1px solid #f0f0f0;
+    display: flex;
+    align-items: center;
 }
 .center_tipos_riesgos{
-    text-align: center;
-    text-justify: center;
+    display: flex;
+    align-items: center;
     justify-content: center;
-    align-content: center;
+    gap: 6px;
 }
 
+/* ── Círculo leyenda (pequeño A/M/B) ────────────── */
 .button_tipo_riesgo_alto{
     background: rgba(229,41,67);
     color: white;
-    width: 25px;
-    height: 25px;
+    width: 26px;
+    height: 26px;
     border-radius: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9pt;
+    font-weight: 700;
+    flex-shrink: 0;
 }
 .button_tipo_riesgo_medio{
     background: rgba(249,182,27);
     color: white;
-    width: 25px;
-    height: 25px;
+    width: 26px;
+    height: 26px;
     border-radius: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9pt;
+    font-weight: 700;
+    flex-shrink: 0;
 }
 .button_tipo_riesgo_bajo{
     background: rgba(65,174,27);
     color: white;
-    width: 25px;
-    height: 25px;
+    width: 26px;
+    height: 26px;
     border-radius: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9pt;
+    font-weight: 700;
+    flex-shrink: 0;
 }
+
+/* ── Círculo badge (grande, en filas de riesgo) ─── */
 .button_tipo_riesgo_alto_2{
-    text-align: center;
-    padding-top: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
     z-index: 2;
     border: none;
-    font-size: 20pt;
+    font-size: 13pt;
+    font-weight: 700;
     background: rgba(229,41,67);
     color: white;
-    width: 60px;
-    height: 60px;
+    width: 44px;
+    height: 44px;
     border-radius: 100%;
-    box-shadow: 0 2px 6px rgba(229,41,67,0.4);
+    box-shadow: 0 2px 6px rgba(229,41,67,0.35);
 }
 .button_tipo_riesgo_medio_2{
-    text-align: center;
-    padding-top: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
     z-index: 2;
     border: none;
-    font-size: 20pt;
+    font-size: 13pt;
+    font-weight: 700;
     background: rgba(249,182,27);
     color: white;
-    width: 60px;
-    height: 60px;
+    width: 44px;
+    height: 44px;
     border-radius: 100%;
-    box-shadow: 0 2px 6px rgba(249,182,27,0.4);
+    box-shadow: 0 2px 6px rgba(249,182,27,0.35);
 }
 .button_tipo_riesgo_bajo_2{
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
     z-index: 2;
     border: none;
-    font-size: 20pt;
+    font-size: 13pt;
+    font-weight: 700;
     background: rgba(65,174,27);
     color: white;
-    padding-top: 5px;
-    width: 60px;
-    height: 60px;
+    width: 44px;
+    height: 44px;
     border-radius: 100%;
-    box-shadow: 0 2px 6px rgba(65,174,27,0.4);
+    box-shadow: 0 2px 6px rgba(65,174,27,0.35);
 }
 .button_tipo_riesgo_ninguno_2{
-    text-align: center;
-    padding-top: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
     z-index: 2;
     border: none;
-    font-size: 20pt;
+    font-size: 13pt;
+    font-weight: 700;
     background: #9e9e9e;
     color: white;
-    width: 60px;
-    height: 60px;
-    border-radius: 100%;
-}
-.button_tipo_riesgo_alto_2_pequeño{
-    text-align: center;
-    padding-top: 6px;
-    z-index: 2;
-    border: none;
-    font-size: 15pt;
-    background: rgba(229,41,67);
-    color: white;
-    width: 45px;
-    height: 45px;
-    border-radius: 100%;
-}
-.button_tipo_riesgo_medio_2_pequeño{
-    text-align: center;
-    padding-top: 6px;
-    z-index: 2;
-    border: none;
-    font-size: 15pt;
-    background: rgba(255,205,80);
-    color: rgba(255, 183, 0, 1);
-    width: 45px;
-    height: 45px;
-    border-radius: 100%;
-}
-.button_tipo_riesgo_bajo_2_pequeño{
-    text-align: center;
-    padding-top: 6px;
-    z-index: 2;
-    border: none;
-    font-size: 15pt;
-    background: rgba(116,206,76);
-    color: rgba(56,172,6,255);
-    width: 45px;
-    height: 45px;
+    width: 44px;
+    height: 44px;
     border-radius: 100%;
 }
 
+/* versiones pequeñas (mobile) */
+.button_tipo_riesgo_alto_2_pequeño{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    border: none;
+    font-size: 10pt;
+    font-weight: 700;
+    background: rgba(229,41,67);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 100%;
+}
+.button_tipo_riesgo_medio_2_pequeño{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    border: none;
+    font-size: 10pt;
+    font-weight: 700;
+    background: rgba(255,205,80);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 100%;
+}
+.button_tipo_riesgo_bajo_2_pequeño{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    border: none;
+    font-size: 10pt;
+    font-weight: 700;
+    background: rgba(116,206,76);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 100%;
+}
+
+/* ── Pill de categoría ──────────────────────────── */
 .button_tipo_riesgo_alto_texto{
     background: rgba(229,41,67);
     color: white;
-    margin-top: 17px;
+    margin-top: 0;
+    margin-left: -8px;
     width: 100%;
-    height: 30px;
-    border-radius: 15px;
+    height: 44px;
+    border-radius: 22px;
     font-weight: 600;
-    font-size: 9pt;
+    font-size: 10pt;
     display: flex;
     align-items: center;
-    padding-left: 12px;
+    padding-left: 20px;
+    letter-spacing: 0.3px;
 }
 .button_tipo_riesgo_medio_texto{
     background: rgba(249,182,27);
     color: white;
-    margin-top: 17px;
+    margin-top: 0;
+    margin-left: -8px;
     width: 100%;
-    height: 30px;
-    border-radius: 15px;
+    height: 44px;
+    border-radius: 22px;
     font-weight: 600;
-    font-size: 9pt;
+    font-size: 10pt;
     display: flex;
     align-items: center;
-    padding-left: 12px;
+    padding-left: 20px;
+    letter-spacing: 0.3px;
 }
 .button_tipo_riesgo_bajo_texto{
-    z-index: 1;
     background: rgba(65,174,27);
     color: white;
-    margin-top: 17px;
-    padding-left: 12px;
+    margin-top: 0;
+    margin-left: -8px;
     width: 100%;
-    height: 30px;
-    border-radius: 15px;
+    height: 44px;
+    border-radius: 22px;
     font-weight: 600;
-    font-size: 9pt;
+    font-size: 10pt;
     display: flex;
     align-items: center;
+    padding-left: 20px;
+    letter-spacing: 0.3px;
 }
 .button_tipo_riesgo_ninguno_texto{
     background: #9e9e9e;
     color: white;
-    margin-top: 17px;
+    margin-top: 0;
+    margin-left: -8px;
     width: 100%;
-    height: 30px;
-    border-radius: 15px;
+    height: 44px;
+    border-radius: 22px;
     font-weight: 600;
-    font-size: 9pt;
+    font-size: 10pt;
     display: flex;
     align-items: center;
-    padding-left: 12px;
+    padding-left: 20px;
+    letter-spacing: 0.3px;
 }
 
+/* pills mobile */
 .button_tipo_riesgo_alto_texto_pequeño{
     font-size: 9pt;
+    font-weight: 600;
     background: rgba(229,41,67);
     color: white;
-    padding-top: 6px;
-    margin-top: 12px;
+    margin: 4px 0;
     width: 100%;
     height: 30px;
     border-radius: 15px;
-    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 .button_tipo_riesgo_medio_texto_pequeño{
     font-size: 9pt;
-    background: rgba(255,205,80,255);
+    font-weight: 600;
+    background: rgba(255,205,80);
     color: white;
-    padding-top: 6px;
-    margin-top: 12px;
+    margin: 4px 0;
     width: 100%;
     height: 30px;
     border-radius: 15px;
-    font-weight: bold;
-
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 .button_tipo_riesgo_bajo_texto_pequeño{
     font-size: 9pt;
-    z-index: 1;
-    background: rgba(116,206,76,255);
+    font-weight: 600;
+    background: rgba(116,206,76);
     color: white;
-    padding-top: 6px;
-    margin-top: 11px;
+    margin: 4px 0;
     width: 100%;
     height: 30px;
     border-radius: 15px;
-    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 .button_tipo_riesgo_ninguno_texto_pequeño{
     font-size: 9pt;
-    z-index: 1;
+    font-weight: 600;
     background: rgba(150, 150, 150);
     color: white;
-    padding-top: 6px;
-    margin-top: 11px;
+    margin: 4px 0;
     width: 100%;
     height: 30px;
     border-radius: 15px;
-    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.borde_riesgos_alto{
-    padding: 2px 2px;
-    border: 1px solid rgba(232,36,70,255);
-    border-radius: 100%;
-}
-.borde_riesgos_medio{
-    padding: 2px 2px;
-    border: 1px solid rgba(255,205,80,255);
-    border-radius: 100%;
-}
-.borde_riesgos_bajo{
-    padding: 2px 2px;
-    border: 1px solid rgba(56,172,6,255);
-    border-radius: 100%;
-}
-.borde_riesgos_ninguno{
-    padding: 2px 2px;
-    border: 1px solid rgb(150, 150, 150);
-    border-radius: 100%;
-}
-.borde_riesgos_alto_pequeño{
-    padding: 2px 2px;
-    border: 1px solid rgba(232,36,70,255);
-    border-radius: 100%;
-}
-.borde_riesgos_medio_pequeño{
-    padding: 2px 2px;
-    border: 1px solid rgba(255,205,80,255);
-    border-radius: 100%;
-}
+/* ── Anillo exterior del badge ──────────────────── */
+.borde_riesgos_alto,
+.borde_riesgos_medio,
+.borde_riesgos_bajo,
+.borde_riesgos_ninguno,
+.borde_riesgos_alto_pequeño,
+.borde_riesgos_medio_pequeño,
 .borde_riesgos_bajo_pequeño{
-    padding: 2px 2px;
-    border: 1px solid rgba(56,172,6,255);
-    border-radius: 100%;
+    padding: 0;
+    border: none;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
 }
 
+/* ── Contenedor y fondo ─────────────────────────── */
 .riesgos{
     margin-top: 10px;
     margin-left: 0;
@@ -340,7 +378,7 @@
     border: 1px solid #f0f0f0;
     border-top: none;
     border-radius: 0 0 10px 10px;
-    padding-bottom: 20px;
+    padding: 10px 0 18px;
     background: white;
     box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
@@ -350,9 +388,10 @@
     border-radius: 8px;
 }
 
+/* ── Fila de riesgo ─────────────────────────────── */
 .row_riesgo{
-    margin-top: 20px;
-    margin-left: 20px;
+    margin: 7px 12px;
+    align-items: center;
 }
 
 .columna_boton_riesgo{
@@ -363,18 +402,18 @@
 
 .texto_alto{
     font-size: 8pt;
-    margin-top: 6px;
-    margin-left: 4px;
+    font-weight: 600;
+    margin: 0;
 }
 
 .texto_medio{
     font-size: 8pt;
-    margin-top: 6px;
-    margin-left: 4px;
+    font-weight: 600;
+    margin: 0;
 }
 
 .texto_bajo{
     font-size: 8pt;
-    margin-top: 6px;
-    margin-left: 4px;
+    font-weight: 600;
+    margin: 0;
 }
