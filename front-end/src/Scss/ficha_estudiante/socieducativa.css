@@ -1,27 +1,33 @@
 .socioeducativa_container{
-  border: 1px solid #f5f5f5;
+  border: none;
   background: white;
 }
 
 .socioeducativa_seguimientos_pares{
   background: #f5f5f5;
-  padding-left: 10px;
-  padding-top: 10px;
-  padding-bottom: 10px;
-  font-weight: bold;
+  padding: 10px 16px;
+  font-weight: 700;
+  font-size: 11pt;
+  color: #333;
+  border-radius: 6px;
+  margin-bottom: 8px;
 }
 
 .socioeducativa_fondo{
-  padding-top: 30px;
+  padding-top: 10px;
   padding-bottom: 30px;
   justify-content: center;
 }
 
+/* ── Acordeón de periodo ─────────────────────────── */
 .periodo_asignaciones{
-  padding-bottom: 5px;
-  border-left: 1px solid #D8D8D8;
-  border-right: 1px solid #D8D8D8;
-  border-bottom: 1px solid #D8D8D8;
+  padding-bottom: 0;
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  margin-bottom: 10px;
 }
 .periodo_asignaciones.plain{
   text-decoration: none;
@@ -39,94 +45,166 @@
   height: auto;
 }
 
-
 .periodo_asignaciones_seleccionar{
-  border-top: 2px solid #D8D8D8;
-  border-left: 2px solid #D8D8D8;
-  border-right: 2px solid #D8D8D8;
-  background: white;
-  color: black;
-  transition: all 1.5s;
+  border: none;
+  background: #2e7d32;
+  color: white;
+  transition: all 0.2s;
+  border-radius: 8px 8px 0 0;
 }
 
 .periodo_asignaciones_seleccionar_text{
-  border: 1px solid lightgray;
-  background: white;
+  border: none;
+  background: transparent;
 }
 
 .periodo_asignaciones_seleccionar_hover{
-  background:  lightgray;
+  background: #2e7d32;
   display: flex;
-  height: 5vh;
+  height: 48px;
+  align-items: center;
+  border-radius: 8px 8px 0 0;
 }
 .periodo_asignaciones_seleccionar_hover:hover{
-  background: red;
+  background: #1b5e20;
 }
 
 .col_periodo_asignaciones_seleccionar_text{
-  padding-left: 10px;
-  font-size: 3vh;
-  font-weight: bold;
+  padding-left: 16px;
+  font-size: 11pt;
+  font-weight: 600;
+  color: white;
 }
 
-
 .col_flecha_socieducativa{
-  font-size: 3vh;
-  font-weight: bold;
+  font-size: 11pt;
+  font-weight: 600;
+  color: white;
 }
 
 .periodo_asignaciones_contenido{
   height: 0px;
   overflow: hidden;
   justify-content: center;
+  padding-bottom: 0;
+}
+.periodo_asignaciones.open > .periodo_asignaciones_contenido{
+  padding-bottom: 6px;
 }
 
+/* ── Estado del periodo ─────────────────────────── */
+.periodo_activo_o_no{
+  background: #f9f9f9;
+  margin-bottom: 0;
+  padding: 6px 16px;
+  font-size: 9pt;
+  color: #666;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* ── Cabeceras de subsección dentro del acordeón ── */
+.seguimiento_section_header{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #e8f5e9;
+  color: #2e7d32;
+  padding: 7px 14px;
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  border-left: 4px solid #43a047;
+}
+
+.inasistencia_section_header{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff3e0;
+  color: #e65100;
+  padding: 7px 14px;
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  border-left: 4px solid #ef6c00;
+  margin-top: 2px;
+}
+
+.seccion_seguimientos_vacia{
+  padding: 6px 20px;
+  font-size: 9pt;
+  color: #aaa;
+  font-style: italic;
+}
+
+/* ── Filas de seguimiento/inasistencia ──────────── */
 .col_reportes{
-  border: 1px solid lightgray;
-  margin-bottom: 5px;
+  border: none;
+  margin-bottom: 0;
+  padding: 2px 0;
 }
 .col_reportes_hover{
-  background:  #f5f5f5;
+  background: #ffffff;
   display: flex;
-  height: 5vh;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 14px;
+  transition: background 0.15s;
+  font-size: 9pt;
+  color: #444;
+  cursor: pointer;
+  border-radius: 6px;
+  margin: 2px 8px;
+  border: 1px solid #f0f0f0;
 }
 .col_reportes_hover:hover{
-  background: red;
+  background: #f5f5f5;
 }
 
 .col_reportes_profesional{
-  background: rgba(166, 220, 240, 0.939);
+  background: #e8f4fc;
   display: flex;
-  height: 5vh;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 14px;
+  font-size: 9pt;
+  color: #1565c0;
+  cursor: pointer;
+  border-radius: 6px;
+  margin: 2px 8px;
 }
-
 .col_reportes_profesional:hover{
-  background: red;
+  background: #d4ebf7;
 }
-
 
 .col_reportes_hover_block{
-  background:  #636363;
+  background: #616161;
   display: flex;
-  height: 5vh;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 14px;
+  font-size: 9pt;
+  color: white;
+  cursor: pointer;
+  border-radius: 6px;
+  margin: 2px 8px;
+}
+.col_reportes_hover_block:hover{
+  background: #424242;
 }
 
 .col_reportes_hover_profesional_block{
-  background:  rgba(11, 125, 167, 0.939);
+  background: #0d47a1;
   display: flex;
-  height: 5vh;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 14px;
+  font-size: 9pt;
+  color: white;
+  cursor: pointer;
+  border-radius: 6px;
+  margin: 2px 8px;
 }
-
-.col_reportes_hover_block:hover{
-  background: red;
-}
-
-.periodo_activo_o_no{
-  border-right: 1px solid #D8D8D8;
-  border-bottom: 1px solid #D8D8D8;
-  border-left: 1px solid #D8D8D8;
-  background: #f5f5f5;
-  margin-bottom: 20px;
-  padding-top: 3px;
-  padding-bottom: 3px;
+.col_reportes_hover_profesional_block:hover{
+  background: #002984;
 }

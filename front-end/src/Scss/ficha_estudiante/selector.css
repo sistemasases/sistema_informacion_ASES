@@ -1,73 +1,109 @@
 .containerSelector{
-    padding-top: 30px;
+    padding-top: 20px;
     padding-bottom: 30px;
     padding-left: 15px;
 }
 
 .containerTabs{
-    background: yellow;
+    background: transparent;
 }
 
 .tabs{
-    background: white;
+    background: transparent;
 }
 
 .tab{
-    font-weight: bold;
-    font-size: 14pt;
-    color: rgba(171,171,170,255);
+    font-weight: 600;
+    font-size: 11pt;
+    color: #888888;
+    padding: 14px 18px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    margin: 0;
 }
 
 .tabs_border{
-    margin: 10px 0px;
-    padding: 10px 10px;
-    background: rgba(238,238,238,255);
+    margin: 6px 0px;
+    padding: 0;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    border: 1px solid #f0f0f0;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+}
+.tabs_border:hover{
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
 }
 
 .tab_separador{
+    margin: 6px 0px;
+    padding: 0;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    border: 1px solid #f0f0f0;
+    overflow: hidden;
 }
 
 .activeTab{
-    padding: 15px 15px;
-    background: lightgray;
-    color: #000;
-    font-size: 15pt;
+    padding: 14px 18px;
+    background: #fff0f2;
+    color: rgba(229,41,67);
+    font-size: 11pt;
+    font-weight: 700;
+    border-left: 4px solid rgba(229,41,67);
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    display: block;
+    width: 100%;
+    margin: 0;
+}
+
+.tab_bloqueado_externo{
+    margin: 6px 0px;
+    padding: 0;
+    background: #f8f8f8;
+    border-radius: 8px;
+    border: 1px solid #f0f0f0;
+    overflow: hidden;
+    opacity: 0.6;
+}
+
+.tab_bloqueado{
+    font-weight: 600;
+    font-size: 11pt;
+    color: #aaaaaa;
+    background: transparent;
+    padding: 14px 18px;
+    letter-spacing: 0.5px;
+    display: block;
+    width: 100%;
+    margin: 0;
+    cursor: not-allowed;
+}
+
+.contentTab{
+    margin: 0;
+    padding: 20px 20px;
+    border: none;
+    background: #ffffff;
+    color: black;
 }
 
 .linkSelector{
     display: flex;
-    background-color: black;
+    background-color: rgba(229,41,67);
     color: aliceblue;
     padding: 10px 15px;
     gap: 5px;
-    transition: all 1.5s;
+    transition: all 0.3s;
+    border-radius: 8px;
 }
 
 .activeSelector{
-    background: lightcoral;
-    color: #000;
-}
-
-.contentTab{
-    margin: 20px 0px;
-    padding: 20px 20px;
-    border-right: white solid 15px;
-    border-left: white solid 15px;
-    background: lightgray;
-    color: black;
-}
-
-
-.tab_bloqueado_externo{
-    margin: 10px 0px;
-    padding: 10px 10px;
-    background: rgba(119,119,119,255);
-}
-
-.tab_bloqueado{
-    font-weight: bold;
-    font-size: 14pt;
-    color: rgba(119, 119, 119, 0.041);
-    background: rgba(119,119,119,255);
-    color: rgba(71,171,170,255);
+    background: #c0001f;
+    color: #fff;
 }

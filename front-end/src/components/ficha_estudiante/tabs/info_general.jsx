@@ -633,58 +633,34 @@ const agregarPariente = () => {
   return (
     <Container className="container_informacion_general" xs={"12"} sm={"6"}>
       <Col xs={"12"}>
-        {/*
-                  <li >{JSON.stringify(state.nuevo_personas_con_quien_vive)}</li>
-                  <li >{JSON.stringify(state.personas_con_quien_vive)}</li>
-            */}
 
+        {/* ── Botones de acción ───────────────────────────── */}
         {state.editar ? (
-          <Row>
+          <Row className="mb-3">
             <Col xs={"6"} sm={"6"}>
-              <Button
-                className="boton_editar_info_basica"
-                onClick={handle_upload_estudiante}
-              >
-                ACEPTAR
+              <Button className="boton_editar_info_basica" onClick={handle_upload_estudiante}>
+                GUARDAR CAMBIOS
               </Button>
             </Col>
             <Col xs={"6"} sm={"6"}>
-              <Button
-                className="boton_editar_info_basica"
-                onClick={esta_editando_cancelar}
-              >
+              <Button className="boton_editar_info_basica" onClick={esta_editando_cancelar}>
                 CANCELAR
               </Button>
             </Col>
           </Row>
         ) : (
-          <Row>
+          <Row className="mb-3">
             {props.rolUsuario === "superSistemas" ? (
               <Col xs={"12"} sm={"12"}>
-                {(userRole === "super_ases" ||
-                  userRole === "sistemas" ||
-                  userRole === "socioeducativo_reg" ||
-                  userRole === "socioeducativo" ||
-                  userRole === "profesional" ||
-                  userRole === "practicante" ||
-                  userRole === "monitor") && (
-                  <Button
-                    className="boton_editar_info_basica"
-                    onClick={esta_editando}
-                  >
+                {(userRole === "super_ases" || userRole === "sistemas" || userRole === "socioeducativo_reg" || userRole === "socioeducativo" || userRole === "profesional" || userRole === "practicante" || userRole === "monitor") && (
+                  <Button className="boton_editar_info_basica" onClick={esta_editando}>
                     EDITAR INFORMACIÓN
                   </Button>
                 )}
               </Col>
             ) : (
               <Col xs={"12"} sm={"12"}>
-                {(userRole === "super_ases" ||
-                  userRole === "sistemas" ||
-                  userRole === "socioeducativo_reg" ||
-                  userRole === "socioeducativo" ||
-                  userRole === "profesional" ||
-                  userRole === "practicante" ||
-                  userRole === "monitor") && (
+                {(userRole === "super_ases" || userRole === "sistemas" || userRole === "socioeducativo_reg" || userRole === "socioeducativo" || userRole === "profesional" || userRole === "practicante" || userRole === "monitor") && (
                   <Button className="boton_editar_info_basica">
                     EDITAR INFORMACIÓN
                   </Button>
@@ -694,634 +670,436 @@ const agregarPariente = () => {
           </Row>
         )}
 
-        <Row>
-          <Col xs={"12"}>
+        {/* ── Sección: Datos Personales ───────────────────── */}
+        <div className="form_seccion_card">
+          <div className="form_seccion_header">
+            <i className="bi bi-person-fill"></i> Datos Personales
+          </div>
+          <div className="form_seccion_body">
             <Row>
-              <h1 className="texto_subtitulo">
-                Información del estudiante :{props.datos["nombre"]}
-              </h1>
+              <Col xs={12} md={6} className="form_field_group">
+                <span className="form_field_label">Nombres</span>
+                <span className="form_field_value">{props.datos["nombre"]}</span>
+              </Col>
+              <Col xs={12} md={6} className="form_field_group">
+                <span className="form_field_label">Apellidos</span>
+                <span className="form_field_value">{props.datos["apellido"]}</span>
+              </Col>
+            </Row>
+          </div>
+        </div>
 
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                <h4 className="texto_pequeño_gris">Nombres</h4>
-              </Col>
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                <h4 className="texto_pequeño_12pt">{props.datos["nombre"]}</h4>
-              </Col>
-
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                <h4 className="texto_pequeño_gris">Apellidos</h4>
-              </Col>
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                <h4 className="texto_pequeño_12pt">
-                  {props.datos["apellido"]}
-                </h4>
-              </Col>
-
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                <h4 className="texto_pequeño_gris">Puntaje Icfes</h4>
-              </Col>
-              {state.editar ? (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
+        {/* ── Sección: Información de Contacto ───────────── */}
+        <div className="form_seccion_card">
+          <div className="form_seccion_header">
+            <i className="bi bi-file-text-fill"></i> Información de Contacto
+          </div>
+          <div className="form_seccion_body">
+            <Row>
+              <Col xs={12} md={6} className="form_field_group">
+                <span className="form_field_label">Puntaje Icfes</span>
+                {state.editar ? (
                   <input
+                    className="form_field_input"
                     name="nuevo_puntaje_icfes"
                     onChange={cambiar_datos}
                     onKeyPress={(e) => {
                       const allowedCharacters = /^[0-9()+-]*$/;
-                      if (!allowedCharacters.test(e.key)) {
-                        e.preventDefault();
-                      }
+                      if (!allowedCharacters.test(e.key)) e.preventDefault();
                     }}
                     title="Solo números, paréntesis y guiones son permitidos"
                     defaultValue={state.puntaje_icfes}
-                  ></input>
-                </Col>
-              ) : (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
-                  <h4 className="texto_pequeño_12pt">{state.puntaje_icfes}</h4>
-                </Col>
-              )}
-
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                <h4 className="texto_pequeño_gris">Año ingreso Univalle</h4>
+                  />
+                ) : (
+                  <span className="form_field_value">{state.puntaje_icfes}</span>
+                )}
               </Col>
-              {state.editar ? (
-                <Col xs={"12"} md={"3"} className="row_flex_general"></Col>
-              ) : (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
-                  <h4 className="texto_pequeño_12pt">
-                    {state.año_ingreso_univalle}
-                  </h4>
-                </Col>
-              )}
-
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                <h4 className="texto_pequeño_gris">Teléfono residencia</h4>
+              <Col xs={12} md={6} className="form_field_group">
+                <span className="form_field_label">Año ingreso Univalle</span>
+                <span className="form_field_value">{state.año_ingreso_univalle}</span>
               </Col>
-              {state.editar ? (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
+
+              <Col xs={12} md={6} className="form_field_group">
+                <span className="form_field_label">Teléfono residencia</span>
+                {state.editar ? (
                   <input
+                    className="form_field_input"
                     name="nuevo_telefono_res"
                     defaultValue={state.telefono_res}
                     onKeyPress={(e) => {
                       const allowedCharacters = /^[0-9()+-]*$/;
-                      if (!allowedCharacters.test(e.key)) {
-                        e.preventDefault();
-                      }
+                      if (!allowedCharacters.test(e.key)) e.preventDefault();
                     }}
                     title="Solo números, paréntesis y guiones son permitidos"
                     onChange={cambiar_datos}
-                  ></input>
-                </Col>
-              ) : (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
-                  <h4 className="texto_pequeño_12pt">{state.telefono_res}</h4>
-                </Col>
-              )}
-
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                <h4 className="texto_pequeño_gris">Fecha de Nacimiento</h4>
+                  />
+                ) : (
+                  <span className="form_field_value">{state.telefono_res}</span>
+                )}
               </Col>
-              {state.editar ? (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
+              <Col xs={12} md={6} className="form_field_group">
+                <span className="form_field_label">Fecha de Nacimiento</span>
+                {state.editar ? (
                   <input
                     type="date"
+                    className="form_field_input"
                     name="nuevo_fecha_nac"
                     defaultValue={state.fecha_nac}
                     onChange={cambiar_datos}
-                  ></input>
-                </Col>
-              ) : (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
-                  <h4 className="texto_pequeño_12pt">{nac_date_to_edit}</h4>
-                </Col>
-              )}
-
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                <h4 className="texto_pequeño_gris">Celular</h4>
+                  />
+                ) : (
+                  <span className="form_field_value">{nac_date_to_edit}</span>
+                )}
               </Col>
-              {state.editar ? (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
+
+              <Col xs={12} md={6} className="form_field_group">
+                <span className="form_field_label">Celular</span>
+                {state.editar ? (
                   <input
+                    className="form_field_input"
                     name="nuevo_celular"
                     defaultValue={state.celular}
                     onKeyPress={(e) => {
                       const allowedCharacters = /^[0-9()+-]*$/;
-                      if (!allowedCharacters.test(e.key)) {
-                        e.preventDefault();
-                      }
+                      if (!allowedCharacters.test(e.key)) e.preventDefault();
                     }}
                     title="Solo números, paréntesis y guiones son permitidos"
                     onChange={cambiar_datos}
-                  ></input>
-                </Col>
-              ) : (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
-                  <h4 className="texto_pequeño_12pt">{state.celular}</h4>
-                </Col>
-              )}
-
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                <h4 className="texto_pequeño_gris">Sexo</h4>
-              </Col>
-              {state.editar ? (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
-                  <Select
-                    className="bold_select"
-                    options={state.lista_identidad_de_genero}
-                    onMenuOpen={opciones_lista_identidad_de_genero}
-                    onChange={cambiar_datos_select_identidad_de_genero}
                   />
-                </Col>
-              ) : (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
-                  {state.identidad_de_genero}
-                </Col>
-              )}
-
-              <Col xs={"12"} md={"6"} className="row_flex_general">
-                <h4 className="texto_pequeño_gris">Email</h4>
+                ) : (
+                  <span className="form_field_value">{state.celular}</span>
+                )}
               </Col>
-              {state.editar ? (
-                <Col xs={"12"} md={"6"} className="row_flex_general">
+              <Col xs={12} md={6} className="form_field_group">
+                <span className="form_field_label">Sexo</span>
+                {state.editar ? (
+                  <div className="form_field_select">
+                    <Select
+                      className="bold_select"
+                      options={state.lista_identidad_de_genero}
+                      onMenuOpen={opciones_lista_identidad_de_genero}
+                      onChange={cambiar_datos_select_identidad_de_genero}
+                    />
+                  </div>
+                ) : (
+                  <span className="form_field_value">{state.identidad_de_genero}</span>
+                )}
+              </Col>
+
+              <Col xs={12} className="form_field_group">
+                <span className="form_field_label">Email</span>
+                {state.editar ? (
                   <input
+                    className="form_field_input"
                     name="nuevo_email"
                     onChange={cambiar_datos}
                     defaultValue={state.email}
-                  ></input>
-                </Col>
-              ) : (
-                <Col xs={"12"} md={"6"} className="row_flex_general">
-                  <h4 className="texto_pequeño_12pt">
-                    {state.email}
-                  </h4>
-                </Col>
-              )}
-
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                <h4 className="texto_pequeño_gris">Estrato</h4>
-              </Col>
-              {state.editar ? (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
-                  <h4 className="texto_pequeño_12pt">{state.estrato}</h4>
-                </Col>
-              ) : (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
-                  <h4 className="texto_pequeño_12pt">{state.estrato}</h4>
-                </Col>
-              )}
-
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                <h4 className="texto_pequeño_gris">Dirección residencia</h4>
-              </Col>
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                <h4 className="texto_pequeño_12pt">
-                  {state.direccion_residencia}
-                </h4>
-              </Col>
-
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                <h4 className="texto_pequeño_gris">Barrio</h4>
-              </Col>
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                <h4 className="texto_pequeño_12pt">{state.barrio}</h4>
-              </Col>
-
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                <h4 className="texto_pequeño_gris">Municipio actual</h4>
-              </Col>
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                <h4 className="texto_pequeño_12pt">{state.municipio_actual}</h4>
-              </Col>
-
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                <h4 className="texto_pequeño_gris">País de origen</h4>
-              </Col>
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                {state.pais_de_origen}
-              </Col>
-
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                <h4 className="texto_pequeño_gris">Grupo étnico</h4>
-              </Col>
-              {state.editar ? (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
-                  <Select
-                    name="nuevo_grupo_etnico"
-                    className="bold_select"
-                    options={state.lista_etnico}
-                    onMenuOpen={opciones_lista_Etico}
-                    onChange={(e) => cambiar_datos_select_etnia(e)}
                   />
-                </Col>
-              ) : (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
-                  {state.nuevo_grupo_etnico_id}
-                </Col>
-              )}
-
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                <h4 className="texto_pequeño_gris">Actividad simultánea</h4>
+                ) : (
+                  <span className="form_field_value">{state.email}</span>
+                )}
               </Col>
-              {state.editar ? (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
-                  <Select
-                    className="bold_select"
-                    options={state.lista_actividad_simultanea}
-                    onMenuOpen={opciones_lista_Actividad_simultanea}
-                    onChange={cambiar_datos_select_actividad_simultanea}
-                  />
-                </Col>
-              ) : (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
-                  {state.actividad_simultanea}
-                </Col>
-              )}
 
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                <h4 className="texto_pequeño_gris">Identidad de género</h4>
+              <Col xs={12} md={6} className="form_field_group">
+                <span className="form_field_label">Estrato</span>
+                <span className="form_field_value">{state.estrato}</span>
               </Col>
-              {state.editar ? (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
+              <Col xs={12} md={6} className="form_field_group">
+                <span className="form_field_label">Dirección residencia</span>
+                <span className="form_field_value">{state.direccion_residencia}</span>
+              </Col>
+
+              <Col xs={12} md={6} className="form_field_group">
+                <span className="form_field_label">Barrio</span>
+                <span className="form_field_value">{state.barrio}</span>
+              </Col>
+              <Col xs={12} md={6} className="form_field_group">
+                <span className="form_field_label">Municipio actual</span>
+                <span className="form_field_value">{state.municipio_actual}</span>
+              </Col>
+
+              <Col xs={12} md={6} className="form_field_group">
+                <span className="form_field_label">País de origen</span>
+                <span className="form_field_value">{state.pais_de_origen}</span>
+              </Col>
+              <Col xs={12} md={6} className="form_field_group">
+                <span className="form_field_label">Grupo étnico</span>
+                {state.editar ? (
+                  <div className="form_field_select">
+                    <Select
+                      name="nuevo_grupo_etnico"
+                      className="bold_select"
+                      options={state.lista_etnico}
+                      onMenuOpen={opciones_lista_Etico}
+                      onChange={(e) => cambiar_datos_select_etnia(e)}
+                    />
+                  </div>
+                ) : (
+                  <span className="form_field_value">{state.nuevo_grupo_etnico_id}</span>
+                )}
+              </Col>
+
+              <Col xs={12} md={6} className="form_field_group">
+                <span className="form_field_label">Actividad simultánea</span>
+                {state.editar ? (
+                  <div className="form_field_select">
+                    <Select
+                      className="bold_select"
+                      options={state.lista_actividad_simultanea}
+                      onMenuOpen={opciones_lista_Actividad_simultanea}
+                      onChange={cambiar_datos_select_actividad_simultanea}
+                    />
+                  </div>
+                ) : (
+                  <span className="form_field_value">{state.actividad_simultanea}</span>
+                )}
+              </Col>
+              <Col xs={12} md={6} className="form_field_group">
+                <span className="form_field_label">Identidad de género</span>
+                {state.editar ? (
                   <input
+                    className="form_field_input"
                     name="nuevo_sexo"
                     onChange={cambiar_datos}
                     defaultValue={state.sexo}
-                  ></input>
-                </Col>
-              ) : (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
-                  <h4 className="texto_pequeño_12pt">{state.sexo}</h4>
-                </Col>
-              )}
-
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                <h4 className="texto_pequeño_gris">Estado civil</h4>
-              </Col>
-              {state.editar ? (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
-                  <Select
-                    className="bold_select"
-                    options={state.lista_estado_civil}
-                    onMenuOpen={opciones_lista_estado_civil}
-                    onChange={cambiar_datos_select_estado_civil}
                   />
-                </Col>
-              ) : (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
-                  {state.estado_civil}
-                </Col>
-              )}
-
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                <h4 className="texto_pequeño_gris">Cantidad hijo(s)</h4>
+                ) : (
+                  <span className="form_field_value">{state.sexo}</span>
+                )}
               </Col>
-              {state.editar ? (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
+            </Row>
+          </div>
+        </div>
+
+        {/* ── Sección: Información Académica ─────────────── */}
+        <div className="form_seccion_card">
+          <div className="form_seccion_header">
+            <i className="bi bi-mortarboard-fill"></i> Información Académica
+          </div>
+          <div className="form_seccion_body">
+            <Row>
+              <Col xs={12} md={6} className="form_field_group">
+                <span className="form_field_label">Estado civil</span>
+                {state.editar ? (
+                  <div className="form_field_select">
+                    <Select
+                      className="bold_select"
+                      options={state.lista_estado_civil}
+                      onMenuOpen={opciones_lista_estado_civil}
+                      onChange={cambiar_datos_select_estado_civil}
+                    />
+                  </div>
+                ) : (
+                  <span className="form_field_value">{state.estado_civil}</span>
+                )}
+              </Col>
+              <Col xs={12} md={6} className="form_field_group">
+                <span className="form_field_label">Cantidad hijo(s)</span>
+                {state.editar ? (
                   <input
+                    className="form_field_input"
                     name="nuevo_cantidad_hijo"
                     onChange={cambiar_datos}
                     defaultValue={state.cantidad_hijo}
-                  ></input>
-                </Col>
-              ) : (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
-                  <h4 className="texto_pequeño_12pt">{state.cantidad_hijo}</h4>
-                </Col>
-              )}
-
-              {/*
-                                    
-                                    <Row className="row_flex_general">
-                                          <Col xs={"12"} md={"6"}>
-                                          <h4 className="texto_pequeño_gris">Actividades que realiza en su tiempo libre</h4>
-                                          </Col>
-                                          {
-                                                state.editar ?
-                                                (
-                                                <Col xs={"12"} md={"6"}>
-                                                      <input></input>
-                                                </Col>
-                                                ):
-                                                (
-                                                <Col xs={"12"} md={"6"}>
-                                                      <h4 className="texto_pequeño_12pt" >{state.actividades_tiempo_libre}</h4>
-                                                </Col>
-                                                )
-                                          }
-                                    </Row>
-                                    */}
-
-              <Col xs={"12"} md={"3"} className="row_flex_general">
-                <h4 className="texto_pequeño_gris">Deportes que practica</h4>
+                  />
+                ) : (
+                  <span className="form_field_value">{state.cantidad_hijo}</span>
+                )}
               </Col>
-              {state.editar ? (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
+              <Col xs={12} md={6} className="form_field_group">
+                <span className="form_field_label">Deportes que practica</span>
+                {state.editar ? (
                   <input
+                    className="form_field_input"
                     name="nuevo_deportes_que_practica"
                     onChange={cambiar_datos}
                     defaultValue={state.deportes_que_practica}
-                  ></input>
-                </Col>
-              ) : (
-                <Col xs={"12"} md={"3"} className="row_flex_general">
-                  <h4 className="texto_pequeño_12pt">
-                    {state.deportes_que_practica}
-                  </h4>
-                </Col>
-              )}
-
-              <Col xs={"12"} md={"6"} className="row_flex_general">
-                <h4 className="texto_pequeño_gris">Condición de excepciòn</h4>
-              </Col>
-              {state.editar ? (
-                <Col xs={"12"} md={"6"} className="row_flex_general">
-                  <Select
-                    className="bold_select"
-                    options={state.lista_condicion_de_excepcion}
-                    onMenuOpen={opciones_lista_condicion_de_excepcion}
-                    onChange={cambiar_datos_select_condicion_de_excepcion}
                   />
-                </Col>
-              ) : (
-                <Col xs={"12"} md={"6"} className="row_flex_general">
-                  {state.condicion_de_excepcion}
-                </Col>
-              )}
-
-              {/*
-                                          <Row className="row_flex_general">
-                                          <Col xs={"12"} md={"6"}>
-                                          <h4 className="texto_pequeño_gris">Otros acompañamientos</h4>
-                                          </Col>
-                                          {
-                                                state.editar ?
-                                                (
-                                                <Col xs={"12"} md={"6"}>
-                                                      <Select></Select>
-                                                </Col>
-                                                ):
-                                                (
-                                                <Col xs={"12"} md={"6"}>
-                                                      {state.otros_acompañamientos}
-                                                </Col>
-                                                )
-                                          }
-                                    </Row>  
-                                    */}
+                ) : (
+                  <span className="form_field_value">{state.deportes_que_practica}</span>
+                )}
+              </Col>
+              <Col xs={12} md={6} className="form_field_group">
+                <span className="form_field_label">Condición de excepción</span>
+                {state.editar ? (
+                  <div className="form_field_select">
+                    <Select
+                      className="bold_select"
+                      options={state.lista_condicion_de_excepcion}
+                      onMenuOpen={opciones_lista_condicion_de_excepcion}
+                      onChange={cambiar_datos_select_condicion_de_excepcion}
+                    />
+                  </div>
+                ) : (
+                  <span className="form_field_value">{state.condicion_de_excepcion}</span>
+                )}
+              </Col>
             </Row>
-          </Col>
-        </Row>
+          </div>
+        </div>
 
+        {/* ── Sección: Personas con quién vive ───────────── */}
         {state.personas_con_quien_vive !== null ? (
-          <Row>
-            <h1 className="texto_subtitulo">Personas con quién vive</h1>
-            <Col xs={"6"} md={"6"} className="texto_pequeño_gris">
-              Nombre Completo
-            </Col>
-            <Col xs={"6"} md={"6"} className="texto_pequeño_gris">
-              Parentesco
-            </Col>
-
-            {state.editar || state.agregarPariente ? (
-              <Row>
-                {state.personas_con_quien_vive.personas &&
-                state.personas_con_quien_vive.personas.length > 0 ? (
-                  <Row>
-                    {state.nuevo_personas_con_quien_vive.personas.map(
-                      (item, index) => (
-                        <Row className="row_flex_general">
-                          <Col xs={"6"} md={"6"} className="texto_pequeño_12pt">
-                            <input
-                              className="texto_pequeño_12pt"
-                              name={`nuevo_personas_con_quien_vive[${index}].nombre`}
-                              onChange={cambiar_datos}
-                              defaultValue={item.nombre}
-                            ></input>
-                          </Col>
-                          <Col xs={"6"} md={"6"} className="texto_pequeño_12pt">
-                            <input
-                              className="texto_pequeño_12pt"
-                              name={`nuevo_personas_con_quien_vive[${index}].pariente`}
-                              onChange={cambiar_datos}
-                              defaultValue={item.pariente}
-                            ></input>
-                          </Col>
-                        </Row>
-                      )
-                    )}
-                    <Col xs={"12"} className="col_adicionar_parentesco">
-                      <Button
-                        className="adicionar_parentesco"
-                        onClick={guardarPariente}
-                      >
-                        Guardar
-                      </Button>
-                      <Button
-                        className="adicionar_parentesco"
-                        onClick={cancelarPariente}
-                      >
-                        Cancelar
-                      </Button>
-                    </Col>
-                  </Row>
-                ) : (
-                  <Row>
-                    <Col xs={"12"} className="col_adicionar_parentesco">
-                      <Col>
-                        <Row>
-                          <Col xs={"6"} md={"6"} className="texto_pequeño_12pt">
-                            <input
-                              className="texto_pequeño_12pt"
-                              name={`nuevo_personas_con_quien_vive[${0}].nombre`}
-                              onChange={cambiar_datos}
-                            ></input>
-                          </Col>
-                          <Col xs={"6"} md={"6"} className="texto_pequeño_12pt">
-                            <input
-                              className="texto_pequeño_12pt"
-                              name={`nuevo_personas_con_quien_vive[${0}].pariente`}
-                              onChange={cambiar_datos}
-                            ></input>
-                          </Col>
-                        </Row>
-                      </Col>
-
-                      <Col xs={"12"} className="col_adicionar_parentesco">
-                        <Button
-                          className="adicionar_parentesco"
-                          onClick={guardarPariente}
-                        >
-                          Guardar
-                        </Button>
-                        <Button
-                          className="adicionar_parentesco"
-                          onClick={cancelarPariente}
-                        >
-                          Cancelar
-                        </Button>
-                      </Col>
-                    </Col>
-                  </Row>
-                )}
+          <div className="form_seccion_card">
+            <div className="form_seccion_header">
+              <i className="bi bi-people-fill"></i> Personas con quién vive
+            </div>
+            <div className="form_seccion_body">
+              <Row className="mb-2">
+                <Col xs={6} className="form_field_label">Nombre Completo</Col>
+                <Col xs={6} className="form_field_label">Parentesco</Col>
               </Row>
-            ) : (
-              <Row>
-                {state.personas_con_quien_vive.personas &&
-                state.personas_con_quien_vive.personas.length > 0 ? (
-                  <Row>
-                    {state.personas_con_quien_vive.personas.map(
-                      (item, index) => (
-                        <Row>
-                          <Col xs={"12"} md={"6"} className="texto_pequeño">
-                            {item.nombre}
+              {state.editar || state.agregarPariente ? (
+                <Row>
+                  {state.personas_con_quien_vive.personas && state.personas_con_quien_vive.personas.length > 0 ? (
+                    <Row>
+                      {state.nuevo_personas_con_quien_vive.personas.map((item, index) => (
+                        <Row key={index} className="mb-2">
+                          <Col xs={6}>
+                            <input className="form_field_input" name={`nuevo_personas_con_quien_vive[${index}].nombre`} onChange={cambiar_datos} defaultValue={item.nombre} />
                           </Col>
-                          <Col xs={"12"} md={"6"} className="texto_pequeño">
-                            {item.pariente}
+                          <Col xs={6}>
+                            <input className="form_field_input" name={`nuevo_personas_con_quien_vive[${index}].pariente`} onChange={cambiar_datos} defaultValue={item.pariente} />
                           </Col>
                         </Row>
-                      )
-                    )}
-                  </Row>
-                ) : (
-                  <Row></Row>
-                )}
-
-                <Col xs={"12"} className="col_adicionar_parentesco">
-                  <Button
-                    className="adicionar_parentesco"
-                    onClick={agregarPariente}
-                  >
-                    <i class="bi bi-plus-circle"></i>
-                  </Button>
-                </Col>
-              </Row>
-            )}
-          </Row>
-        ) : (
-          <Row>
-            <h1 className="texto_subtitulo">Personas con quién vive</h1>
-            <Col xs={"6"} md={"6"} className="texto_pequeño_gris">
-              Nombre Completo
-            </Col>
-            <Col xs={"6"} md={"6"} className="texto_pequeño_gris">
-              Parentesco
-            </Col>
-            {state.agregarPariente ? (
-              <Row>
-                {state.nuevo_personas_con_quien_vive.personas.map(
-                  (item, index) => (
-                    <Row className="row_flex_general">
-                      <Col xs={"6"} md={"6"} className="texto_pequeño_12pt">
-                        <input
-                          className="texto_pequeño_12pt"
-                          name={`nuevo_personas_con_quien_vive[${index}].nombre`}
-                          onChange={cambiar_datos}
-                          defaultValue={item.nombre}
-                        ></input>
-                      </Col>
-                      <Col xs={"6"} md={"6"} className="texto_pequeño_12pt">
-                        <input
-                          className="texto_pequeño_12pt"
-                          name={`nuevo_personas_con_quien_vive[${index}].pariente`}
-                          onChange={cambiar_datos}
-                          defaultValue={item.pariente}
-                        ></input>
+                      ))}
+                      <Col xs={12} className="col_adicionar_parentesco">
+                        <Button className="adicionar_parentesco" onClick={guardarPariente}>Guardar</Button>
+                        <Button className="adicionar_parentesco" onClick={cancelarPariente}>Cancelar</Button>
                       </Col>
                     </Row>
-                  )
-                )}
-                <Col xs={"12"} className="col_adicionar_parentesco">
-                  <Button
-                    className="adicionar_parentesco"
-                    onClick={guardarPariente}
-                  >
-                    Guardar
-                  </Button>
-                  <Button
-                    className="adicionar_parentesco"
-                    onClick={cancelarPariente}
-                  >
-                    Cancelar
-                  </Button>
-                </Col>
+                  ) : (
+                    <Row>
+                      <Col xs={12} className="col_adicionar_parentesco">
+                        <Col>
+                          <Row>
+                            <Col xs={6}><input className="form_field_input" name={`nuevo_personas_con_quien_vive[${0}].nombre`} onChange={cambiar_datos} /></Col>
+                            <Col xs={6}><input className="form_field_input" name={`nuevo_personas_con_quien_vive[${0}].pariente`} onChange={cambiar_datos} /></Col>
+                          </Row>
+                        </Col>
+                        <Col xs={12} className="col_adicionar_parentesco">
+                          <Button className="adicionar_parentesco" onClick={guardarPariente}>Guardar</Button>
+                          <Button className="adicionar_parentesco" onClick={cancelarPariente}>Cancelar</Button>
+                        </Col>
+                      </Col>
+                    </Row>
+                  )}
+                </Row>
+              ) : (
+                <Row>
+                  {state.personas_con_quien_vive.personas && state.personas_con_quien_vive.personas.length > 0 ? (
+                    <Row>
+                      {state.personas_con_quien_vive.personas.map((item, index) => (
+                        <Row key={index} className="mb-1">
+                          <Col xs={6} className="form_field_value">{item.nombre}</Col>
+                          <Col xs={6} className="form_field_value">{item.pariente}</Col>
+                        </Row>
+                      ))}
+                    </Row>
+                  ) : (
+                    <Row></Row>
+                  )}
+                  <Col xs={12} className="col_adicionar_parentesco">
+                    <Button className="adicionar_parentesco" onClick={agregarPariente}>
+                      <i className="bi bi-plus-circle"></i>
+                    </Button>
+                  </Col>
+                </Row>
+              )}
+            </div>
+          </div>
+        ) : (
+          <div className="form_seccion_card">
+            <div className="form_seccion_header">
+              <i className="bi bi-people-fill"></i> Personas con quién vive
+            </div>
+            <div className="form_seccion_body">
+              <Row className="mb-2">
+                <Col xs={6} className="form_field_label">Nombre Completo</Col>
+                <Col xs={6} className="form_field_label">Parentesco</Col>
               </Row>
-            ) : (
-              <Row>
-                <Col xs={"12"} className="col_adicionar_parentesco">
-                  <Button
-                    className="adicionar_parentesco"
-                    onClick={agregarPariente}
-                  >
-                    <i class="bi bi-plus-circle"></i>
-                  </Button>
-                </Col>
-              </Row>
-            )}
-          </Row>
+              {state.agregarPariente ? (
+                <Row>
+                  {state.nuevo_personas_con_quien_vive.personas.map((item, index) => (
+                    <Row key={index} className="mb-2">
+                      <Col xs={6}><input className="form_field_input" name={`nuevo_personas_con_quien_vive[${index}].nombre`} onChange={cambiar_datos} defaultValue={item.nombre} /></Col>
+                      <Col xs={6}><input className="form_field_input" name={`nuevo_personas_con_quien_vive[${index}].pariente`} onChange={cambiar_datos} defaultValue={item.pariente} /></Col>
+                    </Row>
+                  ))}
+                  <Col xs={12} className="col_adicionar_parentesco">
+                    <Button className="adicionar_parentesco" onClick={guardarPariente}>Guardar</Button>
+                    <Button className="adicionar_parentesco" onClick={cancelarPariente}>Cancelar</Button>
+                  </Col>
+                </Row>
+              ) : (
+                <Row>
+                  <Col xs={12} className="col_adicionar_parentesco">
+                    <Button className="adicionar_parentesco" onClick={agregarPariente}>
+                      <i className="bi bi-plus-circle"></i>
+                    </Button>
+                  </Col>
+                </Row>
+              )}
+            </div>
+          </div>
         )}
 
-        <Row>
-          <h1 className="texto_subtitulo">
-            Información general del acudiente de emergencia
-          </h1>
-          <Col xs={"6"} md={"6"} className="texto_pequeño_gris">
-            Nombre Completo
-          </Col>
-          <Col xs={"6"} md={"6"} className="texto_pequeño_gris">
-            Parentesco y Teléfono
-          </Col>
-          {state.editar ? (
-            <Row className="row_flex_general">
-              <Col xs={"12"} md={"6"} className="texto_pequeño_12pt">
-                <input
-                  className="texto_pequeño_12pt"
-                  name="nuevo_acudiente_emergencia"
-                  onChange={cambiar_datos}
-                  defaultValue={state.nuevo_acudiente_emergencia}
-                ></input>
+        {/* ── Sección: Acudiente de emergencia ───────────── */}
+        <div className="form_seccion_card">
+          <div className="form_seccion_header">
+            <i className="bi bi-telephone-plus-fill"></i> Acudiente de emergencia
+          </div>
+          <div className="form_seccion_body">
+            <Row>
+              <Col xs={12} md={6} className="form_field_group">
+                <span className="form_field_label">Nombre Completo</span>
+                {state.editar ? (
+                  <input className="form_field_input" name="nuevo_acudiente_emergencia" onChange={cambiar_datos} defaultValue={state.nuevo_acudiente_emergencia} />
+                ) : (
+                  <span className="form_field_value">{state.nuevo_acudiente_emergencia}</span>
+                )}
               </Col>
-              <Col xs={"12"} md={"6"} className="texto_pequeño_12pt">
-                <input
-                  name="nuevo_tel_acudiente_emergencia"
-                  defaultValue={state.nuevo_tel_acudiente_emergencia}
-                  onKeyPress={(e) => {
-                    const allowedCharacters = /^[0-9()+-]*$/;
-                    if (!allowedCharacters.test(e.key)) {
-                      e.preventDefault();
-                    }
-                  }}
-                  title="Solo números, paréntesis y guiones son permitidos"
-                  onChange={cambiar_datos}
-                ></input>
-              </Col>
-            </Row>
-          ) : (
-            <Row className="row_flex_general">
-              <Col xs={"12"} md={"6"} className="texto_pequeño_12pt">
-                {state.nuevo_acudiente_emergencia}
-              </Col>
-              <Col xs={"12"} md={"6"} className="texto_pequeño_12pt">
-                {state.nuevo_tel_acudiente_emergencia}{" "}
+              <Col xs={12} md={6} className="form_field_group">
+                <span className="form_field_label">Parentesco y Teléfono</span>
+                {state.editar ? (
+                  <input
+                    className="form_field_input"
+                    name="nuevo_tel_acudiente_emergencia"
+                    defaultValue={state.nuevo_tel_acudiente_emergencia}
+                    onKeyPress={(e) => {
+                      const allowedCharacters = /^[0-9()+-]*$/;
+                      if (!allowedCharacters.test(e.key)) e.preventDefault();
+                    }}
+                    title="Solo números, paréntesis y guiones son permitidos"
+                    onChange={cambiar_datos}
+                  />
+                ) : (
+                  <span className="form_field_value">{state.nuevo_tel_acudiente_emergencia}</span>
+                )}
               </Col>
             </Row>
-          )}
-        </Row>
-        {state.editar ? (
-          <Row>
-            <h1 className="texto_subtitulo">Observaciones</h1>
-            <input
-              className="texto_pequeño_12pt"
-              name="nuevo_observaciones"
-              onChange={cambiar_datos}
-              defaultValue={state.nuevo_observaciones}
-            ></input>
-          </Row>
-        ) : (
-          <Row>
-            <h1 className="texto_subtitulo">Observaciones</h1>
-            <h4 className="texto_pequeño_12pt">{state.nuevo_observaciones}</h4>
-          </Row>
-        )}
+          </div>
+        </div>
+
+        {/* ── Sección: Observaciones ─────────────────────── */}
+        <div className="form_seccion_card">
+          <div className="form_seccion_header">
+            <i className="bi bi-clipboard-fill"></i> Observaciones
+          </div>
+          <div className="form_seccion_body">
+            {state.editar ? (
+              <input
+                className="form_field_input"
+                name="nuevo_observaciones"
+                onChange={cambiar_datos}
+                defaultValue={state.nuevo_observaciones}
+              />
+            ) : (
+              <span className="form_field_value">{state.nuevo_observaciones}</span>
+            )}
+          </div>
+        </div>
+
       </Col>
 
       <Modal show={show} onHide={handleClose2}>

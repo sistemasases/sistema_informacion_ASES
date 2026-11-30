@@ -1,5 +1,5 @@
 
-.container_info_registro{ 
+.container_info_registro{
 }
 
 
@@ -10,12 +10,19 @@
 .boton_nuevo_registro{
     height: 50px;
     width: 100%;
-    border: 0px solid white;
+    border: none;
     background: rgba(229,41,67);
     color: white;
     font-size: 13pt;
     border-radius: 25px;
     font-weight: bold;
+    box-shadow: 0 2px 8px rgba(229,41,67,0.3);
+    transition: all 0.2s;
+}
+.boton_nuevo_registro:hover{
+    background: rgb(190,25,45);
+    box-shadow: 0 4px 12px rgba(229,41,67,0.4);
+    transform: translateY(-1px);
 }
 .boton_nuevo_registro:disabled{
     background: rgb(150, 150, 150);
@@ -23,6 +30,8 @@
     color: white;
     opacity: 1;
     cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
 }
 .boton_nuevo_registro_pequeño{
     height: 30px;
@@ -42,26 +51,32 @@
 }
 
 .titulo_riesgos{
-    border: 3px solid lightgray;
+    border: none;
+    border-radius: 10px 10px 0 0;
     text-justify: center;
     text-align: center;
-    color: rgba(30,195,196);
-    background: white;
+    color: rgba(229,41,67);
+    background: #fff0f2;
+    padding: 12px 8px 8px;
+    border-bottom: 2px solid rgba(229,41,67,0.15);
 }
 .titulo_riesgos_pequeño{
     text-justify: center;
     text-align: center;
-    color: lightgray;
-    background: rgb(255, 165, 165);
+    color: rgba(229,41,67);
+    background: #fff0f2;
+    border-radius: 8px 8px 0 0;
 }
 .text_center{
     text-align: center;
 }
 
 .tipos_riesgos{
-    background: lightgray;
+    background: #f8f9fa;
     padding: 10px 5px;
-    color:white;
+    color: #555;
+    border-left: 1px solid #f0f0f0;
+    border-right: 1px solid #f0f0f0;
 }
 .center_tipos_riesgos{
     text-align: center;
@@ -95,46 +110,49 @@
     text-align: center;
     padding-top: 5px;
     z-index: 2;
-    border:1px solid white;
+    border: none;
     font-size: 20pt;
-    background: rgba(247,94,120);
-    color: rgba(235,44,74,255);
+    background: rgba(229,41,67);
+    color: white;
     width: 60px;
     height: 60px;
     border-radius: 100%;
+    box-shadow: 0 2px 6px rgba(229,41,67,0.4);
 }
 .button_tipo_riesgo_medio_2{
     text-align: center;
     padding-top: 5px;
     z-index: 2;
-    border:1px solid white;
+    border: none;
     font-size: 20pt;
-    background: rgba(255,205,80);
-    color: rgba(255, 183, 0, 1);
+    background: rgba(249,182,27);
+    color: white;
     width: 60px;
     height: 60px;
     border-radius: 100%;
+    box-shadow: 0 2px 6px rgba(249,182,27,0.4);
 }
 .button_tipo_riesgo_bajo_2{
     text-align: center;
     z-index: 2;
-    border:1px solid white;
+    border: none;
     font-size: 20pt;
-    background: rgba(116,206,76);
-    color: rgba(56,172,6,255);
+    background: rgba(65,174,27);
+    color: white;
     padding-top: 5px;
     width: 60px;
     height: 60px;
     border-radius: 100%;
+    box-shadow: 0 2px 6px rgba(65,174,27,0.4);
 }
 .button_tipo_riesgo_ninguno_2{
     text-align: center;
     padding-top: 5px;
     z-index: 2;
-    border:1px solid white;
+    border: none;
     font-size: 20pt;
-    background: rgb(150, 150, 150);
-    color: rgb(90, 90, 90);
+    background: #9e9e9e;
+    color: white;
     width: 60px;
     height: 60px;
     border-radius: 100%;
@@ -143,10 +161,10 @@
     text-align: center;
     padding-top: 6px;
     z-index: 2;
-    border:1px solid white;
+    border: none;
     font-size: 15pt;
-    background: rgba(247,94,120);
-    color: rgba(235,44,74,255);
+    background: rgba(229,41,67);
+    color: white;
     width: 45px;
     height: 45px;
     border-radius: 100%;
@@ -155,7 +173,7 @@
     text-align: center;
     padding-top: 6px;
     z-index: 2;
-    border:1px solid white;
+    border: none;
     font-size: 15pt;
     background: rgba(255,205,80);
     color: rgba(255, 183, 0, 1);
@@ -167,7 +185,7 @@
     text-align: center;
     padding-top: 6px;
     z-index: 2;
-    border:1px solid white;
+    border: none;
     font-size: 15pt;
     background: rgba(116,206,76);
     color: rgba(56,172,6,255);
@@ -177,49 +195,62 @@
 }
 
 .button_tipo_riesgo_alto_texto{
-    background: rgba(247,94,120);
+    background: rgba(229,41,67);
     color: white;
     margin-top: 17px;
     width: 100%;
     height: 30px;
     border-radius: 15px;
+    font-weight: 600;
+    font-size: 9pt;
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
 }
 .button_tipo_riesgo_medio_texto{
-    background: rgba(255,205,80);
+    background: rgba(249,182,27);
     color: white;
     margin-top: 17px;
     width: 100%;
     height: 30px;
     border-radius: 15px;
+    font-weight: 600;
+    font-size: 9pt;
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
 }
 .button_tipo_riesgo_bajo_texto{
     z-index: 1;
-    background: rgba(116,206,76);
+    background: rgba(65,174,27);
     color: white;
     margin-top: 17px;
-    padding-left: 10px;
+    padding-left: 12px;
     width: 100%;
     height: 30px;
     border-radius: 15px;
+    font-weight: 600;
+    font-size: 9pt;
+    display: flex;
+    align-items: center;
 }
 .button_tipo_riesgo_ninguno_texto{
-    background: rgb(150, 150, 150);
+    background: #9e9e9e;
     color: white;
     margin-top: 17px;
     width: 100%;
     height: 30px;
     border-radius: 15px;
+    font-weight: 600;
+    font-size: 9pt;
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
 }
-
-
-
-
-
-
 
 .button_tipo_riesgo_alto_texto_pequeño{
     font-size: 9pt;
-    background: rgba(247,94,120,255);
+    background: rgba(229,41,67);
     color: white;
     padding-top: 6px;
     margin-top: 12px;
@@ -265,11 +296,6 @@
     font-weight: bold;
 }
 
-
-
-
-
-
 .borde_riesgos_alto{
     padding: 2px 2px;
     border: 1px solid rgba(232,36,70,255);
@@ -287,7 +313,7 @@
 }
 .borde_riesgos_ninguno{
     padding: 2px 2px;
-    border: 1px solid rgb(90, 90, 90);
+    border: 1px solid rgb(150, 150, 150);
     border-radius: 100%;
 }
 .borde_riesgos_alto_pequeño{
@@ -308,22 +334,23 @@
 
 .riesgos{
     margin-top: 10px;
-    margin-left: 20px;
+    margin-left: 0;
 }
 .riesgos_fondo_claro{
-    border: 3px solid lightgray;
-    border-bottom-left-radius: 5% ;
-    border-bottom-right-radius: 5% ;
-
-    padding-bottom: 30px;
+    border: 1px solid #f0f0f0;
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding-bottom: 20px;
+    background: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
 .riesgos_pequeño{
     margin-top: 20px;
-    background: rgba(151,234,242);
+    background: #fff0f2;
+    border-radius: 8px;
 }
 
 .row_riesgo{
-
     margin-top: 20px;
     margin-left: 20px;
 }

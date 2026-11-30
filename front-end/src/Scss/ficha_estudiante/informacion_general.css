@@ -1,28 +1,113 @@
-.container_informacion_general{
-    display: flex;
-    margin: 2% 0%;
+.container_informacion_general {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 20px;
 }
 
-.columna_informacion_general{
-    font: 100% sans-serif;
-    margin: 2% 2%;
-    padding: 2% 2%;
-    width: 50%;
+/* ── Tarjeta de sección ─────────────────────────────── */
+.form_seccion_card {
+  border: 1px solid #f0f0f0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  background: white;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
 }
 
-.row_flex_general{
-    margin-top: 20px;
-    border-bottom: 1px solid gainsboro;
-} 
-
-.col_adicionar_parentesco{
-    margin-top: 20px;
-    margin-bottom: 20px;
-    text-align: center;
+.form_seccion_header {
+  background: #fdf0f2;
+  color: rgba(229, 41, 67);
+  padding: 10px 16px;
+  font-weight: 700;
+  font-size: 11pt;
+  border-left: 4px solid rgba(229, 41, 67);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
 }
 
-.adicionar_parentesco{
-    background: none;
-    border: none;
-    font-size: 25pt;
+.form_seccion_body {
+  padding: 16px 20px 8px;
+}
+
+/* ── Campo individual: label arriba, valor/input abajo ── */
+.form_field_group {
+  margin-bottom: 14px;
+}
+
+.form_field_label {
+  display: block;
+  font-size: 8pt;
+  font-weight: 700;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+}
+
+.form_field_value {
+  display: block;
+  font-size: 11pt;
+  color: #333;
+  padding: 6px 0;
+  border-bottom: 1px solid #f0f0f0;
+  min-height: 34px;
+}
+
+.form_field_input {
+  display: block;
+  width: 100%;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  padding: 7px 11px;
+  font-size: 10pt;
+  color: #333;
+  background: #f9f9f9;
+  transition: border-color 0.15s, background 0.15s;
+  box-sizing: border-box;
+}
+.form_field_input:focus {
+  border-color: rgba(229, 41, 67, 0.4);
+  background: white;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(229, 41, 67, 0.08);
+}
+
+/* Wrapper para Select de react-select */
+.form_field_select {
+  width: 100%;
+}
+.form_seccion_body .bold_select {
+  font-size: 10pt;
+  font-weight: normal;
+  padding-right: 0;
+  width: 100%;
+}
+
+/* ── Legado (mantiene compatibilidad) ───────────────── */
+.row_flex_general {
+  margin-top: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.col_adicionar_parentesco {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.adicionar_parentesco {
+  background: none;
+  border: none;
+  font-size: 25pt;
+  color: rgba(229, 41, 67);
+}
+
+.columna_informacion_general {
+  font: 100% sans-serif;
+  margin: 2% 2%;
+  padding: 2% 2%;
+  width: 50%;
 }

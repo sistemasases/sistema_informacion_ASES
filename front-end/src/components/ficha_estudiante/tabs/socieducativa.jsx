@@ -67,7 +67,32 @@ const userRole = desencriptar(sessionStorage.getItem('rol'));
                                     </Col>
                                 </Row>
                                 <Row className="periodo_asignaciones_contenido">
-                                    {item.map((item, index) => <Desplegable_item key={index} item={item} /> )}
+                                    {/* Estado del periodo */}
+                                    <Desplegable_item key={0} item={item[0]} />
+
+                                    {/* Seguimientos individuales */}
+                                    <div className="seguimiento_section_header">
+                                        <i className="bi bi-journal-text"></i>
+                                        SEGUIMIENTO INDIVIDUAL ({item.filter((i, idx) => idx > 0 && i.hora_inicio).length})
+                                    </div>
+                                    {item.filter((i, idx) => idx > 0 && i.hora_inicio).length > 0
+                                        ? item.filter((i, idx) => idx > 0 && i.hora_inicio).map((seg, idx) => (
+                                            <Desplegable_item key={`seg-${idx}`} item={seg} />
+                                        ))
+                                        : <div className="seccion_seguimientos_vacia">Sin seguimientos en este período</div>
+                                    }
+
+                                    {/* Inasistencias */}
+                                    <div className="inasistencia_section_header">
+                                        <i className="bi bi-calendar-x"></i>
+                                        INASISTENCIA ({item.filter((i, idx) => idx > 0 && !i.hora_inicio && !i.nombre).length})
+                                    </div>
+                                    {item.filter((i, idx) => idx > 0 && !i.hora_inicio && !i.nombre).length > 0
+                                        ? item.filter((i, idx) => idx > 0 && !i.hora_inicio && !i.nombre).map((inas, idx) => (
+                                            <Desplegable_item key={`inas-${idx}`} item={inas} />
+                                        ))
+                                        : <div className="seccion_seguimientos_vacia">Sin inasistencias en este período</div>
+                                    }
                                 </Row>
                             </Col>
                         </Row>

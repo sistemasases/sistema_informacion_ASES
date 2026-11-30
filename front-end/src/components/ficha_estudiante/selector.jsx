@@ -265,13 +265,13 @@ const Selector = (props) =>{
                                     }
                                 </Col>)
                                 :
-                                (<Row className={tab.id === activeTabIndex ? "tab_separador" : "tab_bloqueado_externo"} >
+                                (<Col xs={"12"} className={tab.id === activeTabIndex ? "tab_separador" : "tab_bloqueado_externo"} >
                                     <Row onClick={handleShow}>
-                                        <label key={index}>
+                                        <label key={index} className="tab_bloqueado">
                                             {tab.name}
                                         </label>
                                     </Row>
-                                </Row>)
+                                </Col>)
                             }
                             </Col>
                         ))
