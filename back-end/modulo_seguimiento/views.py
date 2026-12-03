@@ -536,7 +536,7 @@ def _sum_riesgo(campo, nivel):
 class ExportarConsolidadoSeguimientosCSV(APIView):
     permission_classes = (IsAuthenticated,)
     filename = "consolidado_seguimientos.csv"
-    minimo_acompanamientos = 2 #Regla definida por la consulta SQL
+    minimo_acompanamientos = 1 #Regla definida por la consulta SQL
 
     def _resolver_id_sede(self, valor_sede):
         if not valor_sede:
