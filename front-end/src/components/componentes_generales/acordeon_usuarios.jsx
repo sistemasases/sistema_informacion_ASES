@@ -31,6 +31,7 @@ const SelectorUsuarios = () => {
   const [showEditModal, setShowEditModal] = useState(false);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [selectedUser, setSelectedUser] = useState(null);
+  const [initialUser, setInitialUser] = useState(null);
   const [newUser, setNewUser] = useState({
     user_username: "",
     user_first_name: "",
@@ -67,11 +68,20 @@ const SelectorUsuarios = () => {
     }
   };
 
+  //Función modificada para sedes que no deberían estar en el selector
   const consultaAllSedes = async () => {
     try {
       const response = await Read_sedes.listar_sedes({});
       if (response && Array.isArray(response)) {
-        setSede((prevState) => ({ ...prevState, data_sedes: response }));
+        const sedesValidas = response.filter((s) => {
+          const nom = s.nombre?.toLowerCase() || "";
+          return (
+            !nom.includes("melendez") &&
+            !nom.includes("san fernando") &&
+            !nom.includes("matematicas")
+          );
+        });
+        setSede((prevState) => ({ ...prevState, data_sedes: sedesValidas }));
       }
     } catch (error) {
       console.error("Error al consultar sedes:", error);
@@ -86,8 +96,29 @@ const SelectorUsuarios = () => {
   const handleRowSelected = ({ selectedRows }) => setSelectedRows(selectedRows);
 
   const handleEdit = (user) => {
-    setSelectedUser(user);
+    const formattedUser = {
+      ...user,
+      rol: user.rol === "SIN ROL" ? "" : (user.rol || ""),
+      sede: user.sede === "SIN SEDE" ? "" : (user.sede || ""),
+      user_password: "", // Contraseña inicia vacía
+    };
+    setSelectedUser(formattedUser);
+    setInitialUser(formattedUser);
     setShowEditModal(true);
+  };
+
+  // Función para identificar si hubo cambios en algún campo
+  const hasChanges = () => {
+    if (!selectedUser || !initialUser) return false;
+    return (
+      (selectedUser.nombre || "") !== (initialUser.nombre || "") ||
+      (selectedUser.apellido || "") !== (initialUser.apellido || "") ||
+      (selectedUser.correo || "") !== (initialUser.correo || "") ||
+      (selectedUser.usuario || "") !== (initialUser.usuario || "") ||
+      (selectedUser.rol || "") !== (initialUser.rol || "") ||
+      (selectedUser.sede || "") !== (initialUser.sede || "") ||
+      Boolean(selectedUser.user_password && selectedUser.user_password.trim() !== "")
+    );
   };
 
   const handleCloseEditModal = () => setShowEditModal(false);
@@ -123,7 +154,44 @@ const SelectorUsuarios = () => {
     });
   };
 
-  const handleSaveEdit = () => {
+  const handleSaveEdit = (user) => {
+    setSelectedUser({
+      ...user,
+      rol: user.rol === "SIN ROL" ? "" : (user.rol || ""),
+      sede: user.sede === "SIN SEDE" ? "" : (user.sede || ""),
+    });
+    setShowEditModal(true);
+
+    //Identificar si se hicieron cambios
+    if (!hasChanges()) {
+      Swal.fire({
+        title: "Sin cambios",
+        text: "No se han detectado modificaciones en los datos del usuario.",
+        icon: "info",
+      });
+      return;
+    }
+
+    const tieneRol = Boolean(selectedUser?.rol && selectedUser.rol !== "SIN ROL");
+    const tieneSede = Boolean(selectedUser?.sede && selectedUser.sede !== "SIN SEDE");
+    // Si seleccionó rol, la sede pasa a ser obligatoria
+    if (tieneRol && !tieneSede) {
+      Swal.fire({
+        title: "Sede requerida",
+        text: "Al seleccionar un rol, es obligatorio seleccionar una sede.",
+        icon: "warning",
+      });
+      return;
+    }
+    // (Opcional) Si seleccionó sede pero olvidó el rol
+    if (!tieneRol && tieneSede) {
+      Swal.fire({
+        title: "Rol requerido",
+        text: "Por favor seleccione también un rol para la sede indicada.",
+        icon: "warning",
+      });
+      return;
+    }
     // console.log(selectedUser);
     const semestre_actual = desencriptarInt(
       sessionStorage.getItem("id_semestre_actual"),
@@ -250,10 +318,10 @@ const SelectorUsuarios = () => {
       wrap: true,
       grow: 0.5,
     },
-    { name: "NOMBRES", selector: (row) => row.nombre, sortable: true },
+    { name: "NOMBRES", selector: (row) => row.nombre?.toUpperCase(), sortable: true },
     {
       name: "APELLIDOS",
-      selector: (row) => row.apellido,
+      selector: (row) => row.apellido?.toUpperCase(),
       sortable: true,
       wrap: true,
     },
@@ -357,6 +425,7 @@ const SelectorUsuarios = () => {
                 name="nombre"
                 value={selectedUser?.nombre || ""}
                 onChange={handleEditChange}
+                style={{ textTransform: "uppercase" }}
               />
             </Form.Group>
             <Form.Group controlId="editLastName">
@@ -366,6 +435,7 @@ const SelectorUsuarios = () => {
                 name="apellido"
                 value={selectedUser?.apellido || ""}
                 onChange={handleEditChange}
+                style={{ textTransform: "uppercase" }}
               />
             </Form.Group>
             <Form.Group controlId="editEmail">
@@ -385,7 +455,7 @@ const SelectorUsuarios = () => {
                 value={selectedUser?.rol || ""}
                 onChange={handleEditChange}
               >
-                <option value="">Seleccionar Rol</option>
+                <option value="" hidden>Seleccionar Rol</option>
                 {roles.map((role) => (
                   <option key={role.id} value={role.nombre}>
                     {role.nombre}
@@ -394,20 +464,22 @@ const SelectorUsuarios = () => {
               </Form.Control>
             </Form.Group>
             <Form.Group controlId="editSede">
-              <Form.Label>Sede</Form.Label>
+              <Form.Label>
+                Sede {Boolean(selectedUser?.rol && selectedUser.rol !== "SIN ROL") && <span className="text-danger">*</span>}
+              </Form.Label>
               <Form.Select
                 name="sede"
                 value={selectedUser?.sede || ""}
                 onChange={handleEditChange}
+                disabled={!selectedUser?.rol || selectedUser.rol === "SIN ROL"}
               >
-                <option value="">Seleccione una Sede</option>
+                <option value="" hidden>
+                  {!selectedUser?.rol || selectedUser.rol === "SIN ROL"
+                    ? "Primero seleccione un rol"
+                    : "Seleccione una Sede"}
+                </option>
                 {sede.data_sedes.map((sede) => (
-                  <option
-                    key={sede.id}
-                    id={sede.id}
-                    name={sede.sede}
-                    value={sede.nombre}
-                  >
+                  <option key={sede.id} id={sede.id} name={sede.sede} value={sede.nombre}>
                     {sede.nombre}
                   </option>
                 ))}
@@ -428,7 +500,7 @@ const SelectorUsuarios = () => {
           <Button variant="secondary" onClick={handleCloseEditModal}>
             Cancelar
           </Button>
-          <Button variant="primary" onClick={handleSaveEdit}>
+          <Button variant="primary" onClick={handleSaveEdit} disabled={!hasChanges()}>
             Guardar Cambios
           </Button>
         </Modal.Footer>
@@ -457,6 +529,7 @@ const SelectorUsuarios = () => {
                 name="user_first_name"
                 value={newUser.user_first_name}
                 onChange={handleCreateChange}
+                style={{ textTransform: "uppercase" }}
               />
             </Form.Group>
             <Form.Group controlId="createLastName">
@@ -466,6 +539,7 @@ const SelectorUsuarios = () => {
                 name="user_last_name"
                 value={newUser.user_last_name}
                 onChange={handleCreateChange}
+                style={{ textTransform: "uppercase" }}
               />
             </Form.Group>
             <Form.Group controlId="createEmail">
