@@ -536,7 +536,7 @@ def _sum_riesgo(campo, nivel):
 class ExportarConsolidadoSeguimientosCSV(APIView):
     permission_classes = (IsAuthenticated,)
     filename = "consolidado_seguimientos.csv"
-    minimo_acompanamientos = 2 #Regla definida por la consulta SQL
+    minimo_acompanamientos = 1 #Regla definida por la consulta SQL
 
     def _resolver_id_sede(self, valor_sede):
         if not valor_sede:
@@ -658,7 +658,7 @@ class ExportarConsolidadoSeguimientosCSV(APIView):
                 "programa_academico",
                 "sede_nombre",
                 "semestre_nombre",
-                "id_estudiante__id_cond_excepcion_id",
+                "id_estudiante__id_cond_excepcion__cond_excepcion",
             )
             .annotate(
                 total_acompanamientos=Count("id"),
@@ -749,7 +749,7 @@ class ExportarConsolidadoSeguimientosCSV(APIView):
             "id_estudiante__apellido": "apellido",
             "sede_nombre": "sede",
             "semestre_nombre": "semestre",
-            "id_estudiante__id_cond_excepcion_id": "condicion_excepcion_id",
+            "id_estudiante__id_cond_excepcion__cond_excepcion": "condicion_excepcion",
         }
 
         formatted_rows = []
